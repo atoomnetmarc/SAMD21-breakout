@@ -1,12 +1,12 @@
-ATSAMD21G18A-AU breakout board with the physical layout inspired by the `Arduino MKR Zero`.
+ATSAMD21G18A-AU breakout board with a physical layout inspired by the `Arduino MKR Zero`.
 
 ![](SAMD21%20breakout.jpg)
 
 # Power supply
 
-Supply power to 3V3 pin. Or supply power to 5V pin (or USB) and get free 3V3.
+Supply power to the 3V3 pin. Or supply power to the 5V pin (or USB) and get free 3V3.
 
-# Platformio
+# PlatformIO
 
 `platformio.ini`:
 ```ini
@@ -50,23 +50,27 @@ board = mzeroUSB
 
 Solder every component except U1, J2, J4 and J5. Begin with all the components on the bottom.
 
-Clean board.
+Clean the board.
 
-Apply current limited (50mA) 5V to GND and 5V pin. Current should be about 6mA. Measure voltage on 3V3 pin, it should be 3.3V. Disconnect. Connect USB, both LEDs should light up again.
+Apply 5V, current limited to 50mA, to the GND and 5V pins. The current should be about 6mA. Measure the voltage on the 3V3 pin. It should be 3.3V. Disconnect the 5V. Connect USB. Both LEDs should light up again.
 
-Solder U1 carefully. Inspect U1 pins with microscope for shorts or missing soldered pins. Correct when found.
+Solder U1 carefully. Inspect the U1 pins with a microscope for shorts or unsoldered pins. Correct them if needed.
 
 ![This SAMD21 needs some work](soldered%20samd21%20with%20problems.jpg)
 
 Clean again. Inspect again.
 
-Measure all adjacent signal pins (on headers J4 and J5) for shorts: XIN21, XOUT32, A0, AREF, GND, 3V3, A1, A2, A3, A4, ~D8, ~D9, ~D2, ~D3, TX, RX, 3V3, GND, MOSI, SCK, MISO, PA13 (U1 pin 22), ~D4, ~D5, ~D11, ~D13, ~D10, ~D12, D6, D7, SDA, SCL, USB- (on D1), USB+ (on D2), GND, 3V3, PB22 (U1 pin 37), PB23 (U1 pin 38), PA27 (U1 pin 39), RST, PA28 (U1 pin 41), GND, VDDCORE (on C21), 3V3, CLK (on J2), DIO (on J2), A5 and PB03 (U1 pin 48). Correct shorts when found.
+Measure all adjacent signal pins (on headers J4 and J5) for shorts: XIN21, XOUT32, A0, AREF, GND, 3V3, A1, A2, A3, A4, ~D8, ~D9, ~D2, ~D3, TX, RX, 3V3, GND, MOSI, SCK, MISO, PA13 (U1 pin 22), ~D4, ~D5, ~D11, ~D13, ~D10, ~D12, D6, D7, SDA, SCL, USB- (on D1), USB+ (on D2), GND, 3V3, PB22 (U1 pin 37), PB23 (U1 pin 38), PA27 (U1 pin 39), RST, PA28 (U1 pin 41), GND, VDDCORE (on C21), 3V3, CLK (on J2), DIO (on J2), A5 and PB03 (U1 pin 48). Correct them if needed.
 
-Apply current limited (50mA) to GND and 5V pin. Current should still be about 6mA.
+Apply power, current limited to 50mA, to the GND and 5V pins. The current should still be about 6mA.
 
 # Bootloader
 
-Before this board behaves like an `Arduino M0` (that you can program with the USB-port) you must first use the `Burn Bootloader`-function from the Arduino IDE. Choose the board `Arduino M0`, then choose your desired `Programmer` then choose `Burn Bootloader`.
+Burn a bootloader to make this board behave like an `Arduino M0` that you can program through the USB port. In the Arduino IDE:
+
+1. Choose the board `Arduino M0`.
+2. Choose your `Programmer`.
+3. Choose `Burn Bootloader`.
 
 ![](arduino-burn-bootloader.png)
 
@@ -74,7 +78,7 @@ Before this board behaves like an `Arduino M0` (that you can program with the US
 
 Connect USB. A new serial port should appear in the device manager.
 
-Open the example Blink sketch and flash it to the MCU. Measure voltage on GND and ~D13, it should alternate between 0V and 3.3V.
+Open the example Blink sketch and flash it to the MCU. Measure the voltage between GND and ~D13. It should alternate between 0V and 3.3V.
 
 # Done
 
